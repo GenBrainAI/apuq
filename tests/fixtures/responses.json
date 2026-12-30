@@ -1,0 +1,187 @@
+[
+ {
+  "name": "healthz",
+  "status": 200,
+  "body": "{\"status\":\"ok\"}"
+ },
+ {
+  "name": "whoami",
+  "status": 200,
+  "body": "{\"identity\":\"owner-q\"}"
+ },
+ {
+  "name": "create queue",
+  "status": 201,
+  "body": "{\"name\":\"Q\",\"owner\":\"owner-q\",\"domain\":\"demo\",\"apu_type\":\"w\",\"wip\":3,\"protocol\":\"goals\"}"
+ },
+ {
+  "name": "get queue",
+  "status": 200,
+  "body": "{\"name\":\"Q\",\"owner\":\"owner-q\",\"domain\":\"demo\",\"apu_type\":\"w\",\"wip\":3,\"protocol\":\"goals\",\"my_rights\":[\"propose\",\"run\",\"verify\",\"view\",\"write\"]}"
+ },
+ {
+  "name": "get queue as worker",
+  "status": 200,
+  "body": "{\"name\":\"Q\",\"owner\":\"owner-q\",\"domain\":\"demo\",\"apu_type\":\"w\",\"wip\":3,\"protocol\":\"goals\",\"my_rights\":[\"write\"]}"
+ },
+ {
+  "name": "grant",
+  "status": 201,
+  "body": "{\"queue\":\"Q\",\"principal\":\"verifier-v\",\"right\":\"verify\"}"
+ },
+ {
+  "name": "grants as owner",
+  "status": 200,
+  "body": "{\"queue\":\"Q\",\"owner\":\"owner-q\",\"grants\":[{\"principal\":\"verifier-v\",\"right\":\"verify\"}]}"
+ },
+ {
+  "name": "grants as verifier",
+  "status": 200,
+  "body": "{\"queue\":\"Q\",\"owner\":\"owner-q\",\"grants\":[{\"principal\":\"verifier-v\",\"right\":\"verify\"}]}"
+ },
+ {
+  "name": "issue credential",
+  "status": 201,
+  "body": "{\"id\":\"<random>\",\"queue\":\"Q\",\"identity\":\"reader\",\"rights\":[\"view\"],\"token\":\"<random>\"}"
+ },
+ {
+  "name": "list credentials",
+  "status": 200,
+  "body": "{\"credentials\":[{\"id\":\"<random>\",\"queue\":\"Q\",\"identity\":\"reader\",\"rights\":[\"view\"],\"revoked\":false}]}"
+ },
+ {
+  "name": "add goal",
+  "status": 201,
+  "body": "{\"ref\":\"Q:1\",\"queue\":\"Q\",\"id\":1,\"goal\":\"Summarise the report\",\"owner\":\"owner-q\",\"state\":\"todo\",\"acceptance\":[{\"check\":\"the summary names all three findings\",\"known_negative\":false},{\"check\":\"an empty report is refused\",\"known_negative\":true}],\"size\":\"S\",\"priority\":3,\"guard\":[],\"brief\":\"\",\"constraints\":\"\",\"assignee\":null,\"assignee_auto\":false,\"verifier\":null,\"origin\":null,\"worker\":null,\"lease_expires\":null,\"evidence\":null,\"result\":null,\"tokens_used\":0,\"half_budget_logged\":false,\"over_budget\":false,\"created_at\":\"<ts>\",\"version\":1,\"claim_generation\":0,\"conversation\":null,\"context_revision\":null,\"instructions\":\"\",\"context_refs\":[],\"continuation_depth\":0,\"source\":null}"
+ },
+ {
+  "name": "add goal with fields",
+  "status": 201,
+  "body": "{\"ref\":\"Q:2\",\"queue\":\"Q\",\"id\":2,\"goal\":\"Second\",\"owner\":\"owner-q\",\"state\":\"todo\",\"acceptance\":[{\"check\":\"the summary names all three findings\",\"known_negative\":false},{\"check\":\"an empty report is refused\",\"known_negative\":true}],\"size\":\"M\",\"priority\":1,\"guard\":[\"goal_done(Q:1)\"],\"brief\":\"b\",\"constraints\":\"c\",\"assignee\":null,\"assignee_auto\":false,\"verifier\":\"verifier-v\",\"origin\":null,\"worker\":null,\"lease_expires\":null,\"evidence\":null,\"result\":null,\"tokens_used\":0,\"half_budget_logged\":false,\"over_budget\":false,\"created_at\":\"<ts>\",\"version\":1,\"claim_generation\":0,\"conversation\":null,\"context_revision\":null,\"instructions\":\"\",\"context_refs\":[],\"continuation_depth\":0,\"source\":null}"
+ },
+ {
+  "name": "list goals",
+  "status": 200,
+  "body": "{\"queue\":\"Q\",\"goals\":[{\"ref\":\"Q:2\",\"queue\":\"Q\",\"id\":2,\"goal\":\"Second\",\"owner\":\"owner-q\",\"state\":\"todo\",\"acceptance\":[{\"check\":\"the summary names all three findings\",\"known_negative\":false},{\"check\":\"an empty report is refused\",\"known_negative\":true}],\"size\":\"M\",\"priority\":1,\"guard\":[\"goal_done(Q:1)\"],\"brief\":\"b\",\"constraints\":\"c\",\"assignee\":null,\"assignee_auto\":false,\"verifier\":\"verifier-v\",\"origin\":null,\"worker\":null,\"lease_expires\":null,\"evidence\":null,\"result\":null,\"tokens_used\":0,\"half_budget_logged\":false,\"over_budget\":false,\"created_at\":\"<ts>\",\"version\":1,\"claim_generation\":0,\"conversation\":null,\"context_revision\":null,\"instructions\":\"\",\"context_refs\":[],\"continuation_depth\":0,\"source\":null},{\"ref\":\"Q:1\",\"queue\":\"Q\",\"id\":1,\"goal\":\"Summarise the report\",\"owner\":\"owner-q\",\"state\":\"todo\",\"acceptance\":[{\"check\":\"the summary names all three findings\",\"known_negative\":false},{\"check\":\"an empty report is refused\",\"known_negative\":true}],\"size\":\"S\",\"priority\":3,\"guard\":[],\"brief\":\"\",\"constraints\":\"\",\"assignee\":null,\"assignee_auto\":false,\"verifier\":null,\"origin\":null,\"worker\":null,\"lease_expires\":null,\"evidence\":null,\"result\":null,\"tokens_used\":0,\"half_budget_logged\":false,\"over_budget\":false,\"created_at\":\"<ts>\",\"version\":1,\"claim_generation\":0,\"conversation\":null,\"context_revision\":null,\"instructions\":\"\",\"context_refs\":[],\"continuation_depth\":0,\"source\":null}],\"hidden\":0}"
+ },
+ {
+  "name": "claim next",
+  "status": 200,
+  "body": "{\"goal\":{\"ref\":\"Q:1\",\"queue\":\"Q\",\"id\":1,\"goal\":\"Summarise the report\",\"owner\":\"owner-q\",\"state\":\"in_progress\",\"acceptance\":[{\"check\":\"the summary names all three findings\",\"known_negative\":false},{\"check\":\"an empty report is refused\",\"known_negative\":true}],\"size\":\"S\",\"priority\":3,\"guard\":[],\"brief\":\"\",\"constraints\":\"\",\"assignee\":\"w/1\",\"assignee_auto\":true,\"verifier\":null,\"origin\":null,\"worker\":\"w/1\",\"lease_expires\":1792498200.0,\"evidence\":null,\"result\":null,\"tokens_used\":0,\"half_budget_logged\":false,\"over_budget\":false,\"created_at\":\"<ts>\",\"version\":2,\"claim_generation\":1,\"conversation\":null,\"context_revision\":null,\"instructions\":\"\",\"context_refs\":[],\"continuation_depth\":0,\"source\":null}}"
+ },
+ {
+  "name": "get goal",
+  "status": 200,
+  "body": "{\"ref\":\"Q:1\",\"queue\":\"Q\",\"id\":1,\"goal\":\"Summarise the report\",\"owner\":\"owner-q\",\"state\":\"in_progress\",\"acceptance\":[{\"check\":\"the summary names all three findings\",\"known_negative\":false},{\"check\":\"an empty report is refused\",\"known_negative\":true}],\"size\":\"S\",\"priority\":3,\"guard\":[],\"brief\":\"\",\"constraints\":\"\",\"assignee\":\"w/1\",\"assignee_auto\":true,\"verifier\":null,\"origin\":null,\"worker\":\"w/1\",\"lease_expires\":1792498200.0,\"evidence\":null,\"result\":null,\"tokens_used\":0,\"half_budget_logged\":false,\"over_budget\":false,\"created_at\":\"<ts>\",\"version\":2,\"claim_generation\":1,\"conversation\":null,\"context_revision\":null,\"instructions\":\"\",\"context_refs\":[],\"continuation_depth\":0,\"source\":null}"
+ },
+ {
+  "name": "heartbeat",
+  "status": 200,
+  "body": "{\"ref\":\"Q:1\",\"queue\":\"Q\",\"id\":1,\"goal\":\"Summarise the report\",\"owner\":\"owner-q\",\"state\":\"in_progress\",\"acceptance\":[{\"check\":\"the summary names all three findings\",\"known_negative\":false},{\"check\":\"an empty report is refused\",\"known_negative\":true}],\"size\":\"S\",\"priority\":3,\"guard\":[],\"brief\":\"\",\"constraints\":\"\",\"assignee\":\"w/1\",\"assignee_auto\":true,\"verifier\":null,\"origin\":null,\"worker\":\"w/1\",\"lease_expires\":1792498200.0,\"evidence\":null,\"result\":null,\"tokens_used\":0,\"half_budget_logged\":false,\"over_budget\":false,\"created_at\":\"<ts>\",\"version\":3,\"claim_generation\":1,\"conversation\":null,\"context_revision\":null,\"instructions\":\"\",\"context_refs\":[],\"continuation_depth\":0,\"source\":null}"
+ },
+ {
+  "name": "usage",
+  "status": 200,
+  "body": "{\"ref\":\"Q:1\",\"queue\":\"Q\",\"id\":1,\"goal\":\"Summarise the report\",\"owner\":\"owner-q\",\"state\":\"in_progress\",\"acceptance\":[{\"check\":\"the summary names all three findings\",\"known_negative\":false},{\"check\":\"an empty report is refused\",\"known_negative\":true}],\"size\":\"S\",\"priority\":3,\"guard\":[],\"brief\":\"\",\"constraints\":\"\",\"assignee\":\"w/1\",\"assignee_auto\":true,\"verifier\":null,\"origin\":null,\"worker\":\"w/1\",\"lease_expires\":1792498200.0,\"evidence\":null,\"result\":null,\"tokens_used\":1200,\"half_budget_logged\":false,\"over_budget\":false,\"created_at\":\"<ts>\",\"version\":4,\"claim_generation\":1,\"conversation\":null,\"context_revision\":null,\"instructions\":\"\",\"context_refs\":[],\"continuation_depth\":0,\"source\":null}"
+ },
+ {
+  "name": "evidence with result",
+  "status": 200,
+  "body": "{\"ref\":\"Q:1\",\"queue\":\"Q\",\"id\":1,\"goal\":\"Summarise the report\",\"owner\":\"owner-q\",\"state\":\"testing\",\"acceptance\":[{\"check\":\"the summary names all three findings\",\"known_negative\":false},{\"check\":\"an empty report is refused\",\"known_negative\":true}],\"size\":\"S\",\"priority\":3,\"guard\":[],\"brief\":\"\",\"constraints\":\"\",\"assignee\":\"w/1\",\"assignee_auto\":true,\"verifier\":null,\"origin\":null,\"worker\":\"w/1\",\"lease_expires\":null,\"evidence\":{\"checked\":\"all three\"},\"result\":{\"content\":{\"findings\":[\"A\",\"B\",\"C\"]},\"media_type\":\"application/json\"},\"tokens_used\":1200,\"half_budget_logged\":false,\"over_budget\":false,\"created_at\":\"<ts>\",\"version\":5,\"claim_generation\":1,\"conversation\":null,\"context_revision\":null,\"instructions\":\"\",\"context_refs\":[],\"continuation_depth\":0,\"source\":null}"
+ },
+ {
+  "name": "worker pass refused",
+  "status": 403,
+  "body": "{\"detail\":\"refused: pass on Q:1 needs verifier; w/1 is not verifier (the verifier must differ from worker w/1 and its APU w)\",\"error\":\"RoleRefused\",\"role\":\"verifier\"}"
+ },
+ {
+  "name": "fail",
+  "status": 200,
+  "body": "{\"ref\":\"Q:1\",\"queue\":\"Q\",\"id\":1,\"goal\":\"Summarise the report\",\"owner\":\"owner-q\",\"state\":\"in_progress\",\"acceptance\":[{\"check\":\"the summary names all three findings\",\"known_negative\":false},{\"check\":\"an empty report is refused\",\"known_negative\":true}],\"size\":\"S\",\"priority\":3,\"guard\":[],\"brief\":\"\",\"constraints\":\"\",\"assignee\":\"w/1\",\"assignee_auto\":true,\"verifier\":null,\"origin\":null,\"worker\":\"w/1\",\"lease_expires\":1792498200.0,\"evidence\":{\"checked\":\"all three\"},\"result\":{\"content\":{\"findings\":[\"A\",\"B\",\"C\"]},\"media_type\":\"application/json\"},\"tokens_used\":1200,\"half_budget_logged\":false,\"over_budget\":false,\"created_at\":\"<ts>\",\"version\":6,\"claim_generation\":1,\"conversation\":null,\"context_revision\":null,\"instructions\":\"\",\"context_refs\":[],\"continuation_depth\":0,\"source\":null}"
+ },
+ {
+  "name": "evidence again",
+  "status": 200,
+  "body": "{\"ref\":\"Q:1\",\"queue\":\"Q\",\"id\":1,\"goal\":\"Summarise the report\",\"owner\":\"owner-q\",\"state\":\"testing\",\"acceptance\":[{\"check\":\"the summary names all three findings\",\"known_negative\":false},{\"check\":\"an empty report is refused\",\"known_negative\":true}],\"size\":\"S\",\"priority\":3,\"guard\":[],\"brief\":\"\",\"constraints\":\"\",\"assignee\":\"w/1\",\"assignee_auto\":true,\"verifier\":null,\"origin\":null,\"worker\":\"w/1\",\"lease_expires\":null,\"evidence\":\"e2\",\"result\":{\"content\":\"A, B, C\",\"media_type\":\"text/plain\"},\"tokens_used\":1200,\"half_budget_logged\":false,\"over_budget\":false,\"created_at\":\"<ts>\",\"version\":7,\"claim_generation\":1,\"conversation\":null,\"context_revision\":null,\"instructions\":\"\",\"context_refs\":[],\"continuation_depth\":0,\"source\":null}"
+ },
+ {
+  "name": "pass",
+  "status": 200,
+  "body": "{\"ref\":\"Q:1\",\"queue\":\"Q\",\"id\":1,\"goal\":\"Summarise the report\",\"owner\":\"owner-q\",\"state\":\"done\",\"acceptance\":[{\"check\":\"the summary names all three findings\",\"known_negative\":false},{\"check\":\"an empty report is refused\",\"known_negative\":true}],\"size\":\"S\",\"priority\":3,\"guard\":[],\"brief\":\"\",\"constraints\":\"\",\"assignee\":\"w/1\",\"assignee_auto\":true,\"verifier\":null,\"origin\":null,\"worker\":\"w/1\",\"lease_expires\":null,\"evidence\":\"e2\",\"result\":{\"content\":\"A, B, C\",\"media_type\":\"text/plain\"},\"tokens_used\":1200,\"half_budget_logged\":false,\"over_budget\":false,\"created_at\":\"<ts>\",\"version\":8,\"claim_generation\":1,\"conversation\":null,\"context_revision\":null,\"instructions\":\"\",\"context_refs\":[],\"continuation_depth\":0,\"source\":null}"
+ },
+ {
+  "name": "done listing",
+  "status": 200,
+  "body": "{\"queue\":\"Q\",\"goals\":[{\"ref\":\"Q:1\",\"queue\":\"Q\",\"id\":1,\"goal\":\"Summarise the report\",\"owner\":\"owner-q\",\"state\":\"done\",\"acceptance\":[{\"check\":\"the summary names all three findings\",\"known_negative\":false},{\"check\":\"an empty report is refused\",\"known_negative\":true}],\"size\":\"S\",\"priority\":3,\"guard\":[],\"brief\":\"\",\"constraints\":\"\",\"assignee\":\"w/1\",\"assignee_auto\":true,\"verifier\":null,\"origin\":null,\"worker\":\"w/1\",\"lease_expires\":null,\"evidence\":\"e2\",\"result\":{\"content\":\"A, B, C\",\"media_type\":\"text/plain\"},\"tokens_used\":1200,\"half_budget_logged\":false,\"over_budget\":false,\"created_at\":\"<ts>\",\"version\":8,\"claim_generation\":1,\"conversation\":null,\"context_revision\":null,\"instructions\":\"\",\"context_refs\":[],\"continuation_depth\":0,\"source\":null}],\"hidden\":0}"
+ },
+ {
+  "name": "goal log",
+  "status": 200,
+  "body": "{\"ref\":\"Q:1\",\"log\":[{\"at\":\"<ts>\",\"queue\":\"Q\",\"goal_id\":1,\"actor\":\"owner-q\",\"event\":\"created\",\"detail\":{\"goal\":\"Summarise the report\",\"state\":\"todo\"},\"seq\":4},{\"at\":\"<ts>\",\"queue\":\"Q\",\"goal_id\":1,\"actor\":\"w/1\",\"event\":\"claim\",\"detail\":{\"claim_generation\":1,\"lease_seconds\":600},\"seq\":6},{\"at\":\"<ts>\",\"queue\":\"Q\",\"goal_id\":1,\"actor\":\"w/1\",\"event\":\"heartbeat\",\"detail\":{\"claim_generation\":null,\"lease_expires\":1792498200.0},\"seq\":7},{\"at\":\"<ts>\",\"queue\":\"Q\",\"goal_id\":1,\"actor\":\"w/1\",\"event\":\"usage\",\"detail\":{\"budget\":100000,\"claim_generation\":null,\"tokens\":1200,\"total\":1200},\"seq\":8},{\"at\":\"<ts>\",\"queue\":\"Q\",\"goal_id\":1,\"actor\":\"w/1\",\"event\":\"evidence\",\"detail\":{\"claim_generation\":null,\"evidence\":{\"checked\":\"all three\"},\"result\":{\"bytes\":70,\"media_type\":\"application/json\",\"sha256\":\"af64b18dde7ecbd23358ea76f527ab58acdb9cc3f0395e92586224a253eb6095\"}},\"seq\":9},{\"at\":\"<ts>\",\"queue\":\"Q\",\"goal_id\":1,\"actor\":\"verifier-v\",\"event\":\"fail\",\"detail\":{\"note\":\"missing C\"},\"seq\":10},{\"at\":\"<ts>\",\"queue\":\"Q\",\"goal_id\":1,\"actor\":\"w/1\",\"event\":\"evidence\",\"detail\":{\"claim_generation\":null,\"evidence\":\"e2\",\"result\":{\"bytes\":47,\"media_type\":\"text/plain\",\"sha256\":\"428e96e69e8af8053544e8d44e1738a1901317df2b513f6d913d73a76243c422\"}},\"seq\":11},{\"at\":\"<ts>\",\"queue\":\"Q\",\"goal_id\":1,\"actor\":\"verifier-v\",\"event\":\"pass\",\"detail\":{\"note\":\"ok\",\"result_sha256\":\"428e96e69e8af8053544e8d44e1738a1901317df2b513f6d913d73a76243c422\"},\"seq\":12}]}"
+ },
+ {
+  "name": "claim by ref",
+  "status": 200,
+  "body": "{\"ref\":\"Q:2\",\"queue\":\"Q\",\"id\":2,\"goal\":\"Second\",\"owner\":\"owner-q\",\"state\":\"in_progress\",\"acceptance\":[{\"check\":\"the summary names all three findings\",\"known_negative\":false},{\"check\":\"an empty report is refused\",\"known_negative\":true}],\"size\":\"M\",\"priority\":1,\"guard\":[\"goal_done(Q:1)\"],\"brief\":\"b\",\"constraints\":\"c\",\"assignee\":\"w/1\",\"assignee_auto\":true,\"verifier\":\"verifier-v\",\"origin\":null,\"worker\":\"w/1\",\"lease_expires\":1792498200.0,\"evidence\":null,\"result\":null,\"tokens_used\":0,\"half_budget_logged\":false,\"over_budget\":false,\"created_at\":\"<ts>\",\"version\":2,\"claim_generation\":1,\"conversation\":null,\"context_revision\":null,\"instructions\":\"\",\"context_refs\":[],\"continuation_depth\":0,\"source\":null}"
+ },
+ {
+  "name": "block",
+  "status": 200,
+  "body": "{\"ref\":\"Q:2\",\"queue\":\"Q\",\"id\":2,\"goal\":\"Second\",\"owner\":\"owner-q\",\"state\":\"blocked\",\"acceptance\":[{\"check\":\"the summary names all three findings\",\"known_negative\":false},{\"check\":\"an empty report is refused\",\"known_negative\":true}],\"size\":\"M\",\"priority\":1,\"guard\":[\"goal_done(Q:1)\"],\"brief\":\"b\",\"constraints\":\"c\",\"assignee\":\"w/1\",\"assignee_auto\":true,\"verifier\":\"verifier-v\",\"origin\":null,\"worker\":\"w/1\",\"lease_expires\":1792498200.0,\"evidence\":null,\"result\":null,\"tokens_used\":0,\"half_budget_logged\":false,\"over_budget\":false,\"created_at\":\"<ts>\",\"version\":3,\"claim_generation\":1,\"conversation\":null,\"context_revision\":null,\"instructions\":\"\",\"context_refs\":[],\"continuation_depth\":0,\"source\":null}"
+ },
+ {
+  "name": "unblock",
+  "status": 200,
+  "body": "{\"ref\":\"Q:2\",\"queue\":\"Q\",\"id\":2,\"goal\":\"Second\",\"owner\":\"owner-q\",\"state\":\"in_progress\",\"acceptance\":[{\"check\":\"the summary names all three findings\",\"known_negative\":false},{\"check\":\"an empty report is refused\",\"known_negative\":true}],\"size\":\"M\",\"priority\":1,\"guard\":[\"goal_done(Q:1)\"],\"brief\":\"b\",\"constraints\":\"c\",\"assignee\":\"w/1\",\"assignee_auto\":true,\"verifier\":\"verifier-v\",\"origin\":null,\"worker\":\"w/1\",\"lease_expires\":1792498200.0,\"evidence\":null,\"result\":null,\"tokens_used\":0,\"half_budget_logged\":false,\"over_budget\":false,\"created_at\":\"<ts>\",\"version\":4,\"claim_generation\":1,\"conversation\":null,\"context_revision\":null,\"instructions\":\"\",\"context_refs\":[],\"continuation_depth\":0,\"source\":null}"
+ },
+ {
+  "name": "release",
+  "status": 200,
+  "body": "{\"ref\":\"Q:2\",\"queue\":\"Q\",\"id\":2,\"goal\":\"Second\",\"owner\":\"owner-q\",\"state\":\"todo\",\"acceptance\":[{\"check\":\"the summary names all three findings\",\"known_negative\":false},{\"check\":\"an empty report is refused\",\"known_negative\":true}],\"size\":\"M\",\"priority\":1,\"guard\":[\"goal_done(Q:1)\"],\"brief\":\"b\",\"constraints\":\"c\",\"assignee\":null,\"assignee_auto\":false,\"verifier\":\"verifier-v\",\"origin\":null,\"worker\":null,\"lease_expires\":null,\"evidence\":null,\"result\":null,\"tokens_used\":0,\"half_budget_logged\":false,\"over_budget\":false,\"created_at\":\"<ts>\",\"version\":5,\"claim_generation\":1,\"conversation\":null,\"context_revision\":null,\"instructions\":\"\",\"context_refs\":[],\"continuation_depth\":0,\"source\":null}"
+ },
+ {
+  "name": "cancel",
+  "status": 200,
+  "body": "{\"ref\":\"Q:2\",\"queue\":\"Q\",\"id\":2,\"goal\":\"Second\",\"owner\":\"owner-q\",\"state\":\"cancelled\",\"acceptance\":[{\"check\":\"the summary names all three findings\",\"known_negative\":false},{\"check\":\"an empty report is refused\",\"known_negative\":true}],\"size\":\"M\",\"priority\":1,\"guard\":[\"goal_done(Q:1)\"],\"brief\":\"b\",\"constraints\":\"c\",\"assignee\":null,\"assignee_auto\":false,\"verifier\":\"verifier-v\",\"origin\":null,\"worker\":null,\"lease_expires\":null,\"evidence\":null,\"result\":null,\"tokens_used\":0,\"half_budget_logged\":false,\"over_budget\":false,\"created_at\":\"<ts>\",\"version\":6,\"claim_generation\":1,\"conversation\":null,\"context_revision\":null,\"instructions\":\"\",\"context_refs\":[],\"continuation_depth\":0,\"source\":null}"
+ },
+ {
+  "name": "claim next when none ready",
+  "status": 200,
+  "body": "{\"goal\":null}"
+ },
+ {
+  "name": "outsider refused",
+  "status": 403,
+  "body": "{\"detail\":\"missing grant: view on Q for principal-p\",\"error\":\"MissingGrant\",\"missing_grant\":{\"right\":\"view\",\"queue\":\"Q\",\"principal\":\"principal-p\"}}"
+ },
+ {
+  "name": "refusals",
+  "status": 200,
+  "body": "{\"queue\":\"Q\",\"refusals\":[{\"seq\":1,\"at\":\"<ts>\",\"identity\":\"w/1\",\"queue\":\"Q\",\"op\":\"verify\",\"code\":403,\"reason\":\"wrong_role\"}]}"
+ },
+ {
+  "name": "refusals page",
+  "status": 200,
+  "body": "{\"queue\":\"Q\",\"refusals\":[{\"seq\":1,\"at\":\"<ts>\",\"identity\":\"w/1\",\"queue\":\"Q\",\"op\":\"verify\",\"code\":403,\"reason\":\"wrong_role\"}]}"
+ },
+ {
+  "name": "revoke grant",
+  "status": 200,
+  "body": "{\"queue\":\"Q\",\"principal\":\"verifier-v\",\"right\":\"verify\"}"
+ },
+ {
+  "name": "revoke credential",
+  "status": 200,
+  "body": "{\"id\":\"<random>\",\"revoked\":true}"
+ },
+ {
+  "name": "unauthenticated",
+  "status": 401,
+  "body": "{\"detail\":\"missing bearer token\",\"error\":\"Unauthorized\"}"
+ },
+ {
+  "name": "mcp tools/call list",
+  "status": 200,
+  "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"queue\\\": \\\"Q\\\", \\\"goals\\\": [{\\\"ref\\\": \\\"Q:1\\\", \\\"queue\\\": \\\"Q\\\", \\\"id\\\": 1, \\\"goal\\\": \\\"Summarise the report\\\", \\\"owner\\\": \\\"owner-q\\\", \\\"state\\\": \\\"done\\\", \\\"acceptance\\\": [{\\\"check\\\": \\\"the summary names all three findings\\\", \\\"known_negative\\\": false}, {\\\"check\\\": \\\"an empty report is refused\\\", \\\"known_negative\\\": true}], \\\"size\\\": \\\"S\\\", \\\"priority\\\": 3, \\\"guard\\\": [], \\\"brief\\\": \\\"\\\", \\\"constraints\\\": \\\"\\\", \\\"assignee\\\": \\\"w/1\\\", \\\"assignee_auto\\\": true, \\\"verifier\\\": null, \\\"origin\\\": null, \\\"worker\\\": \\\"w/1\\\", \\\"lease_expires\\\": null, \\\"evidence\\\": \\\"e2\\\", \\\"result\\\": {\\\"content\\\": \\\"A, B, C\\\", \\\"media_type\\\": \\\"text/plain\\\"}, \\\"tokens_used\\\": 1200, \\\"half_budget_logged\\\": false, \\\"over_budget\\\": false, \\\"created_at\\\": \\\"2026-10-20T12:00:00.000000+00:00\\\", \\\"version\\\": 8, \\\"claim_generation\\\": 1, \\\"conversation\\\": null, \\\"context_revision\\\": null, \\\"instructions\\\": \\\"\\\", \\\"context_refs\\\": [], \\\"continuation_depth\\\": 0, \\\"source\\\": null}]}\"}],\"structuredContent\":{\"queue\":\"Q\",\"goals\":[{\"ref\":\"Q:1\",\"queue\":\"Q\",\"id\":1,\"goal\":\"Summarise the report\",\"owner\":\"owner-q\",\"state\":\"done\",\"acceptance\":[{\"check\":\"the summary names all three findings\",\"known_negative\":false},{\"check\":\"an empty report is refused\",\"known_negative\":true}],\"size\":\"S\",\"priority\":3,\"guard\":[],\"brief\":\"\",\"constraints\":\"\",\"assignee\":\"w/1\",\"assignee_auto\":true,\"verifier\":null,\"origin\":null,\"worker\":\"w/1\",\"lease_expires\":null,\"evidence\":\"e2\",\"result\":{\"content\":\"A, B, C\",\"media_type\":\"text/plain\"},\"tokens_used\":1200,\"half_budget_logged\":false,\"over_budget\":false,\"created_at\":\"<ts>\",\"version\":8,\"claim_generation\":1,\"conversation\":null,\"context_revision\":null,\"instructions\":\"\",\"context_refs\":[],\"continuation_depth\":0,\"source\":null}]},\"isError\":false}}"
+ }
+]

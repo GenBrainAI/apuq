@@ -1,0 +1,14 @@
+# The queue store: one SQLite file, written by the single APUQ replica.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: apuq-data
+  namespace: NAMESPACE  # set to your namespace (deploy/README.md)
+  labels:
+    app.kubernetes.io/name: apuq
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi

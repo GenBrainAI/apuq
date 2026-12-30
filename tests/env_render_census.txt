@@ -1,0 +1,36 @@
+# path::function of each env-passing or child-pytest start (the static scans in
+# tests/test_child_pytest_env.py). Written by python3 tools/env_render_sweep.py --update-list
+# after a passing sweep of the whole suite; tests/test_env_render_sweep.py fails when the
+# scans and this differ.
+tests/cli_harness.py::run
+tests/release_snapshot.py::archive_release
+tests/test_access_log_token.py::served_output
+tests/test_bearer_call_diagnostics.py::reports
+tests/test_child_pytest_env.py::test_child_runs_pass_when_the_outer_plugin_is_off_their_path
+tests/test_cli_import_budget.py::timed
+tests/test_cli_redact_argv.py::_apuq
+tests/test_cli_server_teardown.py::test_a_failed_stop_start_still_leaves_no_daemon
+tests/test_cli_try_parse.py::test_observed_try_lines_parse
+tests/test_cli_userns_noatime.py::in_userns
+tests/test_cli_wheel.py::run
+tests/test_diagnostic_safety.py::reports
+tests/test_failure_output_hides_env.py::_run
+tests/test_fix_g085_d4_m5_check_routes.py::docker
+tests/test_fix_g085_d4_m5_check_routes.py::test_m5_image_check_passes_against_a_real_apuq_serve
+tests/test_goal_http.py::test_import_preserves_blocked_goal_and_rejects_claim
+tests/test_home_cache_probe_interpreter_path.py::_collect
+tests/test_import_goals.py::run
+tests/test_install_clean.py::run
+tests/test_install_clean.py::test_wheel_installs_http_runtime_in_empty_venv
+tests/test_m5_fixture_signals_only_its_own.py::_probe
+tests/test_m5_runner.py::fake_docker
+tests/test_m5_runner.py::test_failed_build_never_runs_acceptance_on_a_stale_image
+tests/test_mcp_stdio.py::client
+tests/test_probe_windows_cache_env.py::_pip_cache_dir
+tests/test_probe_windows_cache_env_no_leak.py::_run_against_a_probe_without_pins
+tests/test_quiet_start.py::_fail_inside_handling
+tests/test_raw_diagnostic_safety.py::reports
+tests/test_raw_diagnostic_safety.py::test_install_clean_pytest_fail_does_not_echo
+tests/test_suite_never_writes_home_pip_cache.py::_child
+tests/test_test_extra_preflight.py::test_preflight_preserves_real_errors
+tests/test_test_extra_preflight.py::test_suite_names_missing_test_extra

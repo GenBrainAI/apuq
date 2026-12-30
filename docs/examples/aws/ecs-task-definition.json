@@ -1,0 +1,111 @@
+{
+  "Type": "AWS::ECS::TaskDefinition",
+  "Properties": {
+    "Family": "apuq",
+    "RequiresCompatibilities": [
+      "EC2"
+    ],
+    "NetworkMode": "awsvpc",
+    "Cpu": "512",
+    "Memory": "1024",
+    "ExecutionRoleArn": "arn:aws:iam::123456789012:role/REPLACE-apuq-execution",
+    "ContainerDefinitions": [
+      {
+        "Image": "<marketplace-ecr-path>/apuq:1.0.0",
+        "User": "10001",
+        "ReadonlyRootFilesystem": true,
+        "LinuxParameters": {
+          "Capabilities": {
+            "Drop": [
+              "ALL"
+            ]
+          }
+        },
+        "MountPoints": [
+          {
+            "SourceVolume": "data",
+            "ContainerPath": "/data",
+            "ReadOnly": false
+          }
+        ],
+        "Name": "tokens-init",
+        "Essential": false,
+        "EntryPoint": [
+          "/usr/bin/python3.11",
+          "-c"
+        ],
+        "Command": [
+          "import os, pathlib, tempfile\nfrom apuq.http import load_tokens\nfd, name = tempfile.mkstemp(prefix='.tokens-', dir='/data')\np = pathlib.Path(name)\ntry:\n    with os.fdopen(fd, 'w') as stream:\n        os.fchmod(stream.fileno(), 0o600)\n        stream.write(os.environ.pop('APUQ_TOKEN_DOCUMENT'))\n    load_tokens(str(p))\n    p.replace('/data/tokens.json')\nfinally:\n    p.unlink(missing_ok=True)\n"
+        ],
+        "Secrets": [
+          {
+            "Name": "APUQ_TOKEN_DOCUMENT",
+            "ValueFrom": "arn:aws:secretsmanager:us-east-1:123456789012:secret:apuq-tokens-REPLACE"
+          }
+        ]
+      },
+      {
+        "Image": "<marketplace-ecr-path>/apuq:1.0.0",
+        "User": "10001",
+        "ReadonlyRootFilesystem": true,
+        "LinuxParameters": {
+          "Capabilities": {
+            "Drop": [
+              "ALL"
+            ]
+          }
+        },
+        "MountPoints": [
+          {
+            "SourceVolume": "data",
+            "ContainerPath": "/data",
+            "ReadOnly": false
+          }
+        ],
+        "Name": "apuq",
+        "Essential": true,
+        "DependsOn": [
+          {
+            "ContainerName": "tokens-init",
+            "Condition": "SUCCESS"
+          }
+        ],
+        "Command": [
+          "serve",
+          "--db",
+          "/data/apuq.db",
+          "--tokens",
+          "/data/tokens.json",
+          "--host",
+          "0.0.0.0",
+          "--port",
+          "8080"
+        ],
+        "PortMappings": [
+          {
+            "ContainerPort": 8080,
+            "Protocol": "tcp"
+          }
+        ]
+      }
+    ],
+    "Volumes": [
+      {
+        "Name": "data",
+        "Host": {
+          "SourcePath": "/mnt/apuq-ebs/data"
+        }
+      }
+    ],
+    "PlacementConstraints": [
+      {
+        "Type": "memberOf",
+        "Expression": "attribute:apuq-volume == apuq-data"
+      }
+    ],
+    "RuntimePlatform": {
+      "CpuArchitecture": "ARM64",
+      "OperatingSystemFamily": "LINUX"
+    }
+  }
+}
